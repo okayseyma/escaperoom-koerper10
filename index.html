@@ -147,13 +147,13 @@ function genProfi(){
 const J=(q,ok,why)=>({q,ok,why});
 const C=(q,ok,w1,w2)=>({q,o:[{t:ok[0],why:ok[1],ok:true},{t:w1[0],why:w1[1]},{t:w2[0],why:w2[1]}]});
 const GAME={
-  id:'koerper-grab-k10-v2', lang:'de', title:'Escape Room: Das Grab des Khepron',
-  time:900, penalty:60, hintCost:30, fx:true, once:false,
+  id:'koerper-grab-k10-v3', lang:'de', title:'Escape Room: Das Grab des Khepron',
+  time:0, penalty:0, hintCost:0, fx:true, once:false,
   villain:{name:'KHEPRON',
-    intro:['> Die Fackel flackert. Hinter euch fällt ein Stein in den Gang.','„Wer mein Grab betritt, bleibt für immer hier.“','> Sand rieselt aus der Decke. Countdown gestartet.'],
-    brief:'Ihr seid in einer Pyramide eingeschlossen. Der Ausgang hat ein Zahlenschloss mit drei Ziffern. Löst die Rätsel an Wandinschrift, Sarkophag und Schatztruhe. Jeder Fehler lässt mehr Sand rieseln: Ihr verliert eine Minute.',
-    start:'Rechnet nur. Der Sand wartet nicht.', taunts:['Falsch! Der Sand steigt.','Daneben! Wieder eine Minute weniger.','Hahaha! So kommt ihr hier nie raus.'],
-    solved:'Was?! Ihr habt eine Ziffer gefunden.', next:'Ihr seid in der nächsten Kammer. Die Uhr läuft wieder.', win:'Unmöglich! Ihr seid entkommen.', lose:'Der Sand hat die Kammer gefüllt. Das Grab bleibt zu.'},
+    intro:['> Die Fackel flackert. Hinter euch fällt ein Stein in den Gang.','„Wer mein Grab betritt, bleibt für immer hier.“','> Der Ausgang ist versiegelt.'],
+    brief:'Ihr seid in einer Pyramide eingeschlossen. Der Ausgang hat ein Zahlenschloss mit drei Ziffern. Löst die Rätsel an Wandinschrift, Sarkophag und Schatztruhe. Ihr habt so viel Zeit, wie ihr braucht. Rechnet sorgfältig: Jeder Fehler wird gezählt.',
+    start:'Rechnet nur. Ich zähle jeden Fehler.', taunts:['Falsch! Ich zähle mit.','Daneben! Noch ein Fehler für meine Liste.','Hahaha! So kommt ihr hier nie raus.'],
+    solved:'Was?! Ihr habt eine Ziffer gefunden.', next:'Ihr seid in der nächsten Kammer.', win:'Unmöglich! Ihr seid entkommen.', lose:'Der Sand hat die Kammer gefüllt. Das Grab bleibt zu.'},
   levels:{basis:['Basis','Quader, Prisma, Zylinder'],standard:['Standard','Zylinder, Pyramide, Kegel, Kugel'],profi:['Profi','Mantel und Oberfläche mit Pythagoras']},
   stations:[
     {name:'Wandinschrift',icon:'📜',type:'judge',n:5,task:'Die Inschrift enthält falsche Rechnungen. Richtig oder falsch?',hint:'Prüfe jede Aussage: Radius oder Durchmesser? Bei einer Spitze ⅓? Alle Flächen gezählt? Passt die Einheit?',pool:{
@@ -212,13 +212,13 @@ const GAME={
         C('Ein Kegel hat V = 100 cm³. Ein Zylinder hat die gleiche Grundfläche und die gleiche Höhe. Wie groß ist sein Volumen?',['300 cm³','Der Zylinder hat 3-mal so viel Volumen wie der Kegel.'],['33,3 cm³','Umgekehrt: Der Kegel ist ein Drittel vom Zylinder.'],['100 cm³','Der Zylinder ist größer als der Kegel.'])]}}
   ],
   rules:[['Prisma und Zylinder','V = G · h','Zylinder: V = π · r² · h'],['Pyramide und Kegel','V = ⅓ · G · h','Ein Drittel vom passenden Prisma bzw. Zylinder'],['Typische Falle','r = d : 2','Für den Mantel brauchst du hₛ bzw. s (Pythagoras), nicht h.']],
-  t:{skip:'Intro überspringen ⏭',choose:'Wähle dein Niveau – damit startet die Uhr:',hint:'Hilfekarte',door:'Tür',
+  t:{skip:'Intro überspringen ⏭',choose:'Wähle dein Niveau:',hint:'Hilfekarte',door:'Tür',
     locked:'Die Tür bleibt zu. Euch fehlen noch Ziffern.',yes:'✔ Richtig',no:'✖ Falsch',send:'Senden',right:'Richtig!',
     wrong:'Leider falsch.',solution:'Lösung',digit:'Ziffer',lock:'Zahlenschloss',code:'Stellt den Code ein.',unlock:'🔓 Öffnen',
     back:'Zurück in die Kammer',close:'Schließen',winTitle:'GESCHAFFT!',loseTitle:'GAME OVER',timeLeft:'Restzeit',
     score:'Richtig',mistakes:'Fehler',hints:'Hilfekarten',review:'Fehler ansehen',rules:'Das merkt ihr euch',
     once:'Dieses Spiel ist auf diesem Gerät abgeschlossen.',again:'Noch einmal spielen',level:'Niveau',
-    later:'Am Ende bekommst du eine zweite Chance.',secondTitle:'Zweite Chance',secondInfo:'Ohne Zeitdruck und ohne Strafe. Jede falsche Aufgabe bekommt einen zweiten Versuch.',
+    later:'Am Ende bekommst du eine zweite Chance.',secondTitle:'Zweite Chance',secondInfo:'Ohne Strafe. Jede falsche Aufgabe bekommt einen zweiten Versuch.',
     newStatement:'neue Aussage zum gleichen Thema',firstTry:'Deine erste Antwort',firstStatement:'Deine erste Aussage',fixed:'Korrigiert!',notFixed:'Wieder falsch.',
     corrected:'Korrigiert',noMistakes:'Keine Fehler – stark!',nextLevel:'Die nächste Kammer wartet:',fixFirst:'Nutze zuerst die zweite Chance.',
     overview:'Gesamtauswertung',result:'Ergebnis',won:'entkommen',lost:'nicht geschafft',
@@ -241,7 +241,8 @@ try{localStorage.removeItem('escape:koerper-grab-k10-v1')}catch(e){}
 function load(){try{const s=JSON.parse(STORE.getItem(KEY));if(s&&s.tasks&&s.deadline){s.fix=s.fix||{};s.hist=s.hist||[];S=s}}catch(e){}return S}
 function save(){try{STORE.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function reset(){try{STORE.removeItem(KEY)}catch(e){}S=null;wheel=[0,0,0];render();window.scrollTo(0,0)}
-const left=()=>Math.max(0,Math.ceil((S.deadline-Date.now())/1000));
+const TIMED=GAME.time>0;
+const left=()=>TIMED?Math.max(0,Math.ceil((S.deadline-Date.now())/1000)):1;
 const solved=i=>Object.keys(S.ans[i]).length===S.tasks[i].length;
 const allSolved=()=>[0,1,2].every(solved);
 const show=a=>typeof a==='number'&&GAME.lang!=='en'?String(a).replace('.',','):String(a);
@@ -280,16 +281,16 @@ function penaltyFx(sec){
   const el=$('#timer');if(!el)return;
   const p=document.createElement('b');p.className='pen';p.textContent='−'+mmss(sec);el.append(p);setTimeout(()=>p.remove(),1600);
 }
-function mistake(area){S.mistakes++;S.err[area]++;S.deadline-=GAME.penalty*1000}
+function mistake(area){S.mistakes++;S.err[area]++;if(TIMED)S.deadline-=GAME.penalty*1000}
 function punish(){
   if(GAME.fx){anim($('#flash'),'on');anim($('#panel'),'shake')}
-  penaltyFx(GAME.penalty);say(shuffle(V.taunts)[0]);
+  if(TIMED)penaltyFx(GAME.penalty);say(shuffle(V.taunts)[0]);
 }
 /* Vor jeder Aktion: neuesten Stand holen, Zeit prüfen */
 function act(){
   load();if(!S)return false;
   if(S.result){render();return false}
-  if(left()<=0){finish(false);return false}
+  if(TIMED&&left()<=0){finish(false);return false}
   return true;
 }
 
@@ -332,7 +333,7 @@ function render(){
 }
 function hud(){
   const h=$('#hud');h.hidden=false;
-  h.innerHTML=`<b>👤 ${esc(S.name||'')} · ${esc(GAME.levels[S.level][0])}</b><div id="timer" role="timer"><span>${mmss(left())}</span></div><div>${fsBtn()}${GAME.stations.map((s,i)=>`<span class="slot ${solved(i)?'lit':''}" title="${esc(s.name)}">${solved(i)?S.code[i]:'–'}</span>`).join('')}</div>`;
+  h.innerHTML=`<b>👤 ${esc(S.name||'')} · ${esc(GAME.levels[S.level][0])}</b>${TIMED?`<div id="timer" role="timer"><span>${mmss(left())}</span></div>`:''}<div>${fsBtn()}${GAME.stations.map((s,i)=>`<span class="slot ${solved(i)?'lit':''}" title="${esc(s.name)}">${solved(i)?S.code[i]:'–'}</span>`).join('')}</div>`;
   bindFs(h);tick();
 }
 function room(){
@@ -356,7 +357,7 @@ function station(i,keep){
   const st=GAME.stations[i],items=S.tasks[i],ans=S.ans[i],cur=items.findIndex((_,j)=>!ans[j]);
   let h=head(st.icon+' '+st.name)+`<p>${esc(st.task)}</p>`;
   if(S.hints[i])h+=`<div class="why ok">💡 ${esc(st.hint)}</div>`;
-  else if(!solved(i))h+=`<button class="btn warn" id="hint">💡 ${esc(T.hint)} −${mmss(GAME.hintCost)}</button>`;
+  else if(!solved(i))h+=`<button class="btn warn" id="hint">💡 ${esc(T.hint)}${TIMED?' −'+mmss(GAME.hintCost):''}</button>`;
   items.forEach((it,j)=>{
     const a=ans[j];
     if(st.type==='input'&&!a&&j!==cur)return;
@@ -378,9 +379,9 @@ function station(i,keep){
   const hint=$('#hint');
   if(hint)hint.onclick=()=>{
     if(!act()||S.hints[i])return;
-    S.hints[i]=1;S.deadline-=GAME.hintCost*1000;save();
-    if(left()<=0)return finish(false);
-    station(i,true);penaltyFx(GAME.hintCost);
+    S.hints[i]=1;if(TIMED)S.deadline-=GAME.hintCost*1000;save();
+    if(TIMED&&left()<=0)return finish(false);
+    station(i,true);if(TIMED)penaltyFx(GAME.hintCost);
   };
   $('#panel').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>answer(i,+b.dataset.j,b.dataset.v));
   const send=$('#send');
@@ -394,7 +395,7 @@ function answer(i,j,v){
   const st=GAME.stations[i],it=S.tasks[i][j];
   const ok=st.type==='judge'?(v==='1')===it.ok:st.type==='choice'?!!it.o[+v].ok:matches(it,v);
   S.ans[i][j]={ok,v};if(!ok)mistake(i);save();
-  if(left()<=0)return finish(false);
+  if(TIMED&&left()<=0)return finish(false);
   hud();station(i,true);
   if(!ok)punish();
   if(solved(i))say(V.solved+' ('+T.digit+' '+(i+1)+': '+S.code[i]+')');
@@ -408,7 +409,7 @@ function door(){
     if(cool||!act())return;
     if(wheel.every((v,w)=>v===S.code[w]))return finish(true);
     mistake(3);save();
-    if(left()<=0)return finish(false);
+    if(TIMED&&left()<=0)return finish(false);
     hud();punish();cool=true;setTimeout(()=>cool=false,1200);
   };
 }
@@ -473,7 +474,7 @@ function feedback(rows){
 function end(keep){
   closeModal();$('#hud').hidden=true;prepareFix();
   const y=window.scrollY,R=S.result,w=wrongList(),me=summary(),nx=LV[LV.indexOf(S.level)+1],done=allFixed();
-  const stats=[[mmss(R.left),T.timeLeft],[me.right+'/'+me.all,T.score],[S.mistakes,T.mistakes],[me.hints,T.hints],[GAME.levels[S.level][0],T.level]];
+  const stats=[...(TIMED?[[mmss(R.left),T.timeLeft]]:[]),[me.right+'/'+me.all,T.score],[S.mistakes,T.mistakes],[me.hints,T.hints],[GAME.levels[S.level][0],T.level]];
   const fixedTxt=`${T.corrected}: ${me.fixed} / ${me.wrong}`;
   let h=`<h1 style="color:var(--${R.win?'ok':'bad'})">${esc(R.win?T.winTitle:T.loseTitle)}</h1><p>${esc(V.name)}: ${esc(R.win?V.win:V.lose)}</p><p><b>👤 ${esc(T.player)}: ${esc(S.name||'')}</b>${R.at?` · ${esc(R.at)}`:''}</p>
   <div class="row">${stats.map(([v,l])=>`<div class="card"><h2>${esc(v)}</h2>${esc(l)}</div>`).join('')}</div>
@@ -486,8 +487,8 @@ function end(keep){
     h+=`<div class="card unlock">${esc(R.win?T.nextLevel:T.nextLevelLose)}<div class="row"><button class="btn ok" id="next" ${done?'':'disabled'}>➜ ${esc(GAME.levels[nx][0])}<small>${esc(GAME.levels[nx][1])}</small></button></div>${done?'':`<p class="mut">${esc(T.fixFirst)}</p>`}</div>`;
   }else if(done){
     const rows=[...S.hist,me];
-    h+=`<h2>📊 ${esc(T.overview)}</h2><div class="card tbl-wrap"><table class="tbl"><tr><th>${esc(T.level)}</th><th>${esc(T.result)}</th><th>${esc(T.timeLeft)}</th><th>${esc(T.score)}</th><th>${esc(T.corrected)}</th></tr>
-    ${rows.map(r=>`<tr><td>${esc(GAME.levels[r.level][0])}</td><td>${esc(r.win?T.won:T.lost)}</td><td>${mmss(r.left)}</td><td>${r.right}/${r.all}</td><td>${r.fixed}/${r.wrong}</td></tr>`).join('')}</table></div>
+    h+=`<h2>📊 ${esc(T.overview)}</h2><div class="card tbl-wrap"><table class="tbl"><tr><th>${esc(T.level)}</th>${TIMED?`<th>${esc(T.result)}</th><th>${esc(T.timeLeft)}</th>`:''}<th>${esc(T.score)}</th><th>${esc(T.corrected)}</th></tr>
+    ${rows.map(r=>`<tr><td>${esc(GAME.levels[r.level][0])}</td>${TIMED?`<td>${esc(r.win?T.won:T.lost)}</td><td>${mmss(r.left)}</td>`:''}<td>${r.right}/${r.all}</td><td>${r.fixed}/${r.wrong}</td></tr>`).join('')}</table></div>
     <div class="why info">${esc(feedback(rows))}</div>`;
   }
   if(!nx)h+=`<h2>${esc(T.rules)}</h2>${GAME.rules.map(([a,b,c])=>`<div class="card"><b>${esc(a)}</b><h2>${esc(b)}</h2>${esc(c)}</div>`).join('')}`;
@@ -505,7 +506,7 @@ function end(keep){
   const again=$('#again');if(again)again.onclick=reset;
 }
 function tick(){
-  if(!S||S.result)return;
+  if(!TIMED||!S||S.result)return;
   const t=left(),el=$('#timer');
   if(el){el.firstChild.textContent=mmss(t);el.classList.toggle('danger',t<=60)}
   if(t<=0)finish(false);
